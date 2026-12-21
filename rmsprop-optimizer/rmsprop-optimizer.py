@@ -16,6 +16,6 @@ def rmsprop_step(
     g = np.array(g)
     s = np.array(s)
     beta = np.array(beta)
-    s_t = beta*s + (1-beta)*(g**2)
-    w_t = w - (lr/np.sqrt(s_t+eps))*g
-    return (w_t, s_t)
+    s = beta*s + (1-beta)*(g**2)
+    w = w - (lr/np.sqrt(s+eps))*g
+    return (w, s)
